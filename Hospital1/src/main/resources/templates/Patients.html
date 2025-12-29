@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Patients</title>
+	<link rel="stylesheet" type="text/css"
+		href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" />
+</head>
+
+<body>
+
+	<div class="p-3 m-2">
+		<div class="card">
+			<div class="card-header">Liste des patients</div>
+			<div class="card-body">
+				<h3> Liste de patients</h3>
+				<table class="table">
+					<tr>
+						<th>Id</th>
+						<th>Nom</th>
+						<th>Score</th>
+						<th>Malade</th>
+						<th>Date de naissance</th>
+					</tr>
+					<tr th:each="patient : ${patients}">
+						<td th:text="${patient.id}">1</td>
+						<td th:text="${patient.nom}">Nom</td>
+						<td th:text="${patient.score}">Score</td>
+						<td th:text="${patient.malade}">Malade</td>
+						<td th:text="${#dates.format(patient.dateNaissance, 'dd/MM/yyyy')}">Date de naissance</td>
+						<td> <a onclick="return confirm('etes vous sur?')" class="btn btn-danger"
+								th:href="@{deletemedecin(id=${patient.id})}">Supprimer</a>
+						</td>
+					</tr>
+				</table>
+
+
+</body>
+
+</html>
